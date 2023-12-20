@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<simPackage>
+ <file path="simulation/DMA_Accelerator_Example_System.vhd" type="VHDL" />
+ <file
+   path="simulation/dma_accelerator_example_system_rst_controller.vhd"
+   type="VHDL" />
+ <file
+   path="simulation/dma_accelerator_example_system_rst_controller_001.vhd"
+   type="VHDL" />
+ <file
+   path="simulation/dma_accelerator_example_system_rst_controller_002.vhd"
+   type="VHDL" />
+ <topLevel name="DMA_Accelerator_Example_System" />
+ <deviceFamily name="cyclonev" />
+</simPackage>

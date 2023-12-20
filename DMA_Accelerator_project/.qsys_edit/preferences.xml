@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+ <debug showDebugMenu="0" />
+ <systemtable filter="All Interfaces">
+  <columns>
+   <connections preferredWidth="367" />
+   <irq preferredWidth="34" />
+   <name preferredWidth="182" />
+  </columns>
+ </systemtable>
+ <library expandedCategories="Project,Project/Accelerators,Library" />
+ <window width="1936" height="1056" x="-8" y="-8" />
+ <generation synthesis="VHDL" simulation="VHDL" />
+</preferences>

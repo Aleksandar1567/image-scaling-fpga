@@ -1,0 +1,88 @@
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_nios2:nios2|DMA_Accelerator_Example_System_nios2_cpu:cpu|DMA_Accelerator_Example_System_nios2_cpu_nios2_oci:the_DMA_Accelerator_Example_System_nios2_cpu_nios2_oci|DMA_Accelerator_Example_System_nios2_cpu_debug_slave_wrapper:the_DMA_Accelerator_Example_System_nios2_cpu_debug_slave_wrapper|DMA_Accelerator_Example_System_nios2_cpu_debug_slave_tck:the_DMA_Accelerator_Example_System_nios2_cpu_debug_slave_tck|DRsize
+Name DRsize.101 DRsize.100 DRsize.011 DRsize.010 DRsize.001 DRsize.000 
+DRsize.000 0 0 0 0 0 0 
+DRsize.001 0 0 0 0 1 1 
+DRsize.010 0 0 0 1 0 1 
+DRsize.011 0 0 1 0 0 1 
+DRsize.100 0 1 0 0 0 1 
+DRsize.101 1 0 0 0 0 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sdram:sdram|i_state
+Name i_state.111 i_state.101 i_state.011 i_state.010 i_state.001 i_state.000 
+i_state.000 0 0 0 0 0 0 
+i_state.001 0 0 0 0 1 1 
+i_state.010 0 0 0 1 0 1 
+i_state.011 0 0 1 0 0 1 
+i_state.101 0 1 0 0 0 1 
+i_state.111 1 0 0 0 0 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sdram:sdram|i_next
+Name i_next.111 i_next.101 i_next.010 i_next.000 
+i_next.000 0 0 0 0 
+i_next.010 0 0 1 1 
+i_next.101 0 1 0 1 
+i_next.111 1 0 0 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sgdma_m2m:sgdma_m2m|DMA_Accelerator_Example_System_sgdma_m2m_desc_address_fifo:the_DMA_Accelerator_Example_System_sgdma_m2m_desc_address_fifo|scfifo:DMA_Accelerator_Example_System_sgdma_m2m_desc_address_fifo_desc_address_fifo|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Name state_middle state_full state_empty 
+state_empty 0 0 0 
+state_middle 1 0 1 
+state_full 0 1 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sgdma_m2m:sgdma_m2m|DMA_Accelerator_Example_System_sgdma_m2m_chain:the_DMA_Accelerator_Example_System_sgdma_m2m_chain|descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2m:the_descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2m|descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2m_control_bits_fifo:the_descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2m_control_bits_fifo|scfifo:descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2m_control_bits_fifo_controlbitsfifo|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Name state_middle state_full state_empty 
+state_empty 0 0 0 
+state_middle 1 0 1 
+state_full 0 1 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sdram:sdram|m_state
+Name m_state.100000000 m_state.010000000 m_state.001000000 m_state.000100000 m_state.000010000 m_state.000001000 m_state.000000100 m_state.000000010 m_state.000000001 
+m_state.000000001 0 0 0 0 0 0 0 0 0 
+m_state.000000010 0 0 0 0 0 0 0 1 1 
+m_state.000000100 0 0 0 0 0 0 1 0 1 
+m_state.000001000 0 0 0 0 0 1 0 0 1 
+m_state.000010000 0 0 0 0 1 0 0 0 1 
+m_state.000100000 0 0 0 1 0 0 0 0 1 
+m_state.001000000 0 0 1 0 0 0 0 0 1 
+m_state.010000000 0 1 0 0 0 0 0 0 1 
+m_state.100000000 1 0 0 0 0 0 0 0 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sdram:sdram|m_next
+Name m_next.010000000 m_next.000010000 m_next.000001000 m_next.000000001 
+m_next.000000001 0 0 0 0 
+m_next.000001000 0 0 1 1 
+m_next.000010000 0 1 0 1 
+m_next.010000000 1 0 0 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sgdma_m2s:sgdma_m2s|DMA_Accelerator_Example_System_sgdma_m2s_desc_address_fifo:the_DMA_Accelerator_Example_System_sgdma_m2s_desc_address_fifo|scfifo:DMA_Accelerator_Example_System_sgdma_m2s_desc_address_fifo_desc_address_fifo|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Name state_middle state_full state_empty 
+state_empty 0 0 0 
+state_middle 1 0 1 
+state_full 0 1 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sgdma_m2s:sgdma_m2s|DMA_Accelerator_Example_System_sgdma_m2s_chain:the_DMA_Accelerator_Example_System_sgdma_m2s_chain|descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2s:the_descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2s|descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2s_control_bits_fifo:the_descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2s_control_bits_fifo|scfifo:descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_m2s_control_bits_fifo_controlbitsfifo|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Name state_middle state_full state_empty 
+state_empty 0 0 0 
+state_middle 1 0 1 
+state_full 0 1 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sgdma_s2m:sgdma_s2m|DMA_Accelerator_Example_System_sgdma_s2m_desc_address_fifo:the_DMA_Accelerator_Example_System_sgdma_s2m_desc_address_fifo|scfifo:DMA_Accelerator_Example_System_sgdma_s2m_desc_address_fifo_desc_address_fifo|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Name state_middle state_full state_empty 
+state_empty 0 0 0 
+state_middle 1 0 1 
+state_full 0 1 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|DMA_Accelerator_Example_System_sgdma_s2m:sgdma_s2m|DMA_Accelerator_Example_System_sgdma_s2m_chain:the_DMA_Accelerator_Example_System_sgdma_s2m_chain|descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_s2m:the_descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_s2m|descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_s2m_control_bits_fifo:the_descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_s2m_control_bits_fifo|scfifo:descriptor_read_which_resides_within_DMA_Accelerator_Example_System_sgdma_s2m_control_bits_fifo_controlbitsfifo|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Name state_middle state_full state_empty 
+state_empty 0 0 0 
+state_middle 1 0 1 
+state_full 0 1 1 
+
+State Machine - |DMA_Accelerator_Example_top|DMA_Accelerator_Example_System:inst|acc_linear_function:acc_linear_function0|current_state
+Name current_state.full_process current_state.wait_output_and_process current_state.wait_output current_state.process_input current_state.wait_input 
+current_state.wait_input 0 0 0 0 0 
+current_state.process_input 0 0 0 1 1 
+current_state.wait_output 0 0 1 0 1 
+current_state.wait_output_and_process 0 1 0 0 1 
+current_state.full_process 1 0 0 0 1 

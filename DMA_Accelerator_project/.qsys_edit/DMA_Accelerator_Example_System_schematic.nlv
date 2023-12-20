@@ -1,0 +1,29 @@
+# # File gsaved with Nlview version 6.3.8  2013-12-19 bk=1.2992 VDI=34 GEI=35
+# 
+preplace inst DMA_Accelerator_Example_System -pg 1 -lvl 1 -y 40 -regy -20
+preplace inst DMA_Accelerator_Example_System.sgdma_m2s -pg 1 -lvl 3 -y 170
+preplace inst DMA_Accelerator_Example_System.pll -pg 1 -lvl 2 -y 470
+preplace inst DMA_Accelerator_Example_System.nios2.reset_bridge -pg 1
+preplace inst DMA_Accelerator_Example_System.sgdma_s2m -pg 1 -lvl 5 -y 90
+preplace inst DMA_Accelerator_Example_System.performance_counter -pg 1 -lvl 2 -y 70
+preplace inst DMA_Accelerator_Example_System.nios2 -pg 1 -lvl 1 -y 180
+preplace inst DMA_Accelerator_Example_System.nios2.cpu -pg 1
+preplace inst DMA_Accelerator_Example_System.jtag_uart -pg 1 -lvl 2 -y 230
+preplace inst DMA_Accelerator_Example_System.sgdma_m2m -pg 1 -lvl 3 -y 30
+preplace inst DMA_Accelerator_Example_System.sdram -pg 1 -lvl 2 -y 330
+preplace inst DMA_Accelerator_Example_System.nios2.clock_bridge -pg 1
+preplace inst DMA_Accelerator_Example_System.clk_50MHz -pg 1 -lvl 1 -y 470
+preplace inst DMA_Accelerator_Example_System.acc_linear_function -pg 1 -lvl 4 -y 230
+preplace netloc EXPORT<net_container>DMA_Accelerator_Example_System</net_container>(MASTER)pll.outclk1,(MASTER)DMA_Accelerator_Example_System.sdramclk) 1 2 4 NJ 500 NJ 500 NJ 500 NJ
+preplace netloc EXPORT<net_container>DMA_Accelerator_Example_System</net_container>(SLAVE)clk_50MHz.clk_in_reset,(SLAVE)DMA_Accelerator_Example_System.reset) 1 0 1 NJ
+preplace netloc EXPORT<net_container>DMA_Accelerator_Example_System</net_container>(SLAVE)DMA_Accelerator_Example_System.clk,(SLAVE)clk_50MHz.clk_in) 1 0 1 NJ
+preplace netloc INTERCONNECT<net_container>DMA_Accelerator_Example_System</net_container>(SLAVE)performance_counter.reset,(SLAVE)pll.reset,(SLAVE)jtag_uart.reset,(SLAVE)sdram.reset,(SLAVE)acc_linear_function.reset,(MASTER)clk_50MHz.clk_reset,(SLAVE)sgdma_s2m.reset,(SLAVE)sgdma_m2m.reset,(SLAVE)nios2.reset,(SLAVE)sgdma_m2s.reset,(MASTER)nios2.debug_reset_request) 1 0 5 100 320 520 220 700 320 990 180 NJ
+preplace netloc FAN_OUT<net_container>DMA_Accelerator_Example_System</net_container>(MASTER)pll.outclk0,(SLAVE)acc_linear_function.clock,(SLAVE)sdram.clk,(SLAVE)sgdma_s2m.clk,(SLAVE)jtag_uart.clk,(SLAVE)performance_counter.clk,(SLAVE)sgdma_m2m.clk,(SLAVE)nios2.clk,(SLAVE)sgdma_m2s.clk) 1 0 5 80 120 500 160 760 300 970 100 NJ
+preplace netloc POINT_TO_POINT<net_container>DMA_Accelerator_Example_System</net_container>(SLAVE)acc_linear_function.asi_in,(MASTER)sgdma_m2s.out) 1 3 1 N
+preplace netloc POINT_TO_POINT<net_container>DMA_Accelerator_Example_System</net_container>(MASTER)acc_linear_function.aso_out,(SLAVE)sgdma_s2m.in) 1 4 1 1210
+preplace netloc EXPORT<net_container>DMA_Accelerator_Example_System</net_container>(SLAVE)DMA_Accelerator_Example_System.sdram,(SLAVE)sdram.wire) 1 0 2 NJ 400 NJ
+preplace netloc FAN_OUT<net_container>DMA_Accelerator_Example_System</net_container>(SLAVE)sgdma_s2m.csr_irq,(SLAVE)sgdma_m2m.csr_irq,(MASTER)nios2.irq,(SLAVE)sgdma_m2s.csr_irq,(SLAVE)jtag_uart.irq) 1 1 4 480 200 720 140 NJ 140 NJ
+preplace netloc POINT_TO_POINT<net_container>DMA_Accelerator_Example_System</net_container>(SLAVE)pll.refclk,(MASTER)clk_50MHz.clk) 1 1 1 N
+preplace netloc INTERCONNECT<net_container>DMA_Accelerator_Example_System</net_container>(MASTER)sgdma_s2m.descriptor_read,(MASTER)sgdma_m2s.descriptor_read,(MASTER)sgdma_s2m.descriptor_write,(MASTER)sgdma_m2s.m_read,(MASTER)sgdma_s2m.m_write,(SLAVE)sdram.s1,(MASTER)sgdma_m2m.descriptor_write,(MASTER)sgdma_m2s.descriptor_write,(SLAVE)sgdma_s2m.csr,(SLAVE)jtag_uart.avalon_jtag_slave,(SLAVE)sgdma_m2s.csr,(MASTER)sgdma_m2m.descriptor_read,(MASTER)sgdma_m2m.m_write,(SLAVE)performance_counter.control_slave,(SLAVE)sgdma_m2m.csr,(MASTER)sgdma_m2m.m_read,(SLAVE)nios2.debug_mem_slave,(MASTER)nios2.data_master,(MASTER)nios2.instruction_master,(SLAVE)acc_linear_function.avs_params) 1 0 6 100 140 460 180 740 280 950 120 1190 220 1470
+levelinfo -pg 1 0 50 1570
+levelinfo -hier DMA_Accelerator_Example_System 60 220 560 790 1040 1280 1490
